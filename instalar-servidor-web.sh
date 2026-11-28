@@ -61,7 +61,7 @@ $c = preg_replace( "/define\( *'DB_HOST'.*\n/", "define( 'DB_HOST', {$v('DB_HOST
 $c = preg_replace( "/define\( *'(AUTH|SECURE_AUTH|LOGGED_IN|NONCE)_(KEY|SALT)'.*\n/", '', $c );
 $c = str_replace( '/**#@-*/', getenv( 'SALTS' ) . "\n/**#@-*/", $c );
 // Detrás del balanceador: respetar HTTPS si el ALB lo termina
-$extra = "if ( isset( \$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === \$_SERVER['HTTP_X_FORWARDED_PROTO'] ) {\n\t\$_SERVER['HTTPS'] = 'on';\n}\ndefine( 'FS_METHOD', 'direct' );\n\n";
+$extra = "if ( isset( \$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === \$_SERVER['HTTP_X_FORWARDED_PROTO'] ) {\n\t\$_SERVER['HTTPS'] = 'on';\n}\ndefine( 'FS_METHOD', 'direct' );\n// RDS MySQL 8.4 puede exigir conexiones cifradas: WordPress se conecta a la BD por SSL.\ndefine( 'MYSQL_CLIENT_FLAGS', MYSQLI_CLIENT_SSL );\n\n";
 $c = str_replace( "/* That's all, stop editing!", $extra . "/* That's all, stop editing!", $c );
 file_put_contents( '/var/www/html/wp-config.php', $c );
 PHP
