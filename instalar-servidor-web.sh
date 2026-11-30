@@ -116,5 +116,8 @@ else
   chown -R www-data:www-data "$WEB"
 fi
 
+echo "== 8. Blindaje y tema v2 =="
+bash "$AQUI/actualizar-servidor.sh"
+
 echo
 echo "Listo. Prueba en el navegador: http://$(curl -s -m 2 https://checkip.amazonaws.com || echo IP-DE-LA-VM)/estado/"
