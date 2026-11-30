@@ -18,7 +18,9 @@ unzip -oq "$AQUI/bytemarket-tema.zip" -d "$WEB/wp-content/themes/"
 
 echo "== 2. Blindaje de Apache y PHP =="
 a2enmod rewrite headers >/dev/null
-cat > /etc/apache2/conf-available/bytemarket.conf <<'CONF'
+# "zz-" para que cargue después de security.conf de Ubuntu (que pone ServerTokens OS)
+a2disconf bytemarket >/dev/null 2>&1 || true
+cat > /etc/apache2/conf-available/zz-bytemarket.conf <<'CONF'
 <Directory /var/www/html>
     AllowOverride All
     Options -Indexes +FollowSymLinks
@@ -43,7 +45,7 @@ RedirectMatch 404 /\.git
     Header always unset X-Powered-By
 </IfModule>
 CONF
-a2enconf bytemarket >/dev/null
+a2enconf zz-bytemarket >/dev/null
 for d in /etc/php/*/apache2/conf.d; do
   printf 'expose_php = Off\n' > "$d/99-bytemarket.ini"
 done
